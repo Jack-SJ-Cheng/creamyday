@@ -19,6 +19,7 @@ export default function Signin() {
     const { token, expired } = res.data;
     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
     document.cookie = `creamydayToken=${token}; expires=${new Date(expired)}`;
+    axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
     navigate("/admin/upload");
   } catch (error) {
     console.error("Error during sign-in:", error);

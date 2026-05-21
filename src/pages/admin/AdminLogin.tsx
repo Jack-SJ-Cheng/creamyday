@@ -14,7 +14,7 @@ const getToken = () =>
 export default function AdminLogin() {
 
   const navigate = useNavigate();
-  const { register, handleSubmit } = useForm();
+  const { register, handleSubmit, setValue } = useForm();
 
   const loginSubmit = (data:object) => {
     (async () => {
@@ -64,6 +64,13 @@ export default function AdminLogin() {
               </div>
             </div>
             <button type="submit" className="btn btn-primary form-control">送出</button>
+            <button type="button" className="btn btn-secondary form-control mt-3"
+                onClick={() => {
+                  setValue("username", "CreamyDay2025@gmail.com");
+                  setValue("password", "CreamyDay2025!!");
+                  handleSubmit(loginSubmit)();
+                }}
+              >Demo登入</button>
           </form>
         </div>
       </div>
